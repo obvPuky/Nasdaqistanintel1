@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in · NasdaqistanIntel</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07100d;--panel:#101b17;--line:#263b33;--text:#f1f5f3;--muted:#91a59d;--mint:#78edb5;--danger:#ff9c9c;--shadow:0 30px 80px #0008}*{box-sizing:border-box}body{margin:0;min-height:100vh;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 18% 12%,#174a35 0,transparent 30%),radial-gradient(circle at 85% 80%,#132b45 0,transparent 34%),var(--bg);color:var(--text);display:grid;place-items:center;padding:28px}.shell{width:min(1050px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#0b1511e8;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(16px)}.story{padding:58px;background:linear-gradient(145deg,#17372a,#0b1713);display:flex;flex-direction:column;justify-content:space-between;min-height:650px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--mint),#55a8ff);display:grid;place-items:center;color:#07130e;font-size:20px}.story h1{font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-.06em;margin:46px 0 22px;max-width:620px}.story p{font-size:18px;color:#b5c9c0;max-width:540px}.checks{display:grid;gap:12px;color:#cad9d3}.check:before{content:'✓';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;margin-right:10px;background:#78edb522;color:var(--mint)}.auth{padding:52px;display:flex;flex-direction:column;justify-content:center}.auth h2{font-size:30px;letter-spacing:-.04em;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 28px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#07100d;border:1px solid var(--line);border-radius:13px;margin-bottom:26px}.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:10px;border-radius:9px;cursor:pointer}.tab.active{background:#1b2b25;color:var(--text)}form{display:grid;gap:17px}.field{display:grid;gap:7px}.field label{font-size:13px;font-weight:750;color:#c8d7d1}.field input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#07100d;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #78edb51c}.hint{font-size:12px;color:var(--muted)}.privacy{display:flex;align-items:flex-start;gap:10px;color:#b8c8c2;font-size:13px}.privacy input{margin-top:3px;accent-color:var(--mint)}a{color:var(--mint)}.submit{border:0;border-radius:12px;background:var(--mint);color:#07130e;padding:14px 18px;font:inherit;font-weight:850;cursor:pointer}.submit:disabled{opacity:.55;cursor:wait}.message{min-height:23px;margin:2px 0 0;color:var(--danger);font-size:13px}.security{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:790px){.shell{grid-template-columns:1fr}.story{min-height:auto;padding:34px}.story h1{font-size:42px;margin-top:40px}.checks{display:none}.auth{padding:34px}}@media(max-width:430px){body{padding:12px}.story,.auth{padding:25px}.shell{border-radius:20px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="story" aria-label="Product overview">
+      <div>
+        <div class="brand"><span class="mark">N</span><span>NasdaqistanIntel</span></div>
+        <h1>Market context, without the noise.</h1>
+        <p>Follow NASDAQ news, macro events, historical intraday bars, and the weekly VIX series in one daily workspace.</p>
+      </div>
+      <div class="checks"><span class="check">Server-protected shared market connection</span><span class="check">Encrypted account email storage</span><span class="check">Transparent signals—not investment advice</span></div>
+    </section>
+    <section class="auth">
+      <h2 id="heading">Welcome back</h2>
+      <p class="sub" id="subheading">Sign in to open your market workspace.</p>
+      <div class="tabs" role="tablist" aria-label="Account action">
+        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Register</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required><span class="hint" id="passwordHint">Ten failed attempts in one hour temporarily lock the account.</span></div>
+        <div class="field" id="confirmField" hidden><label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128"></div>
+        <label class="privacy" id="privacyField" hidden><input id="acceptedPrivacy" type="checkbox"><span>I have read and accept the <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>. Registration records the policy version and acceptance time.</span></label>
+        <p class="message" id="message" role="alert" aria-live="polite"></p>
+        <button class="submit" id="submitButton" type="submit">Sign in</button>
+      </form>
+      <p class="security">Your session uses an HttpOnly cookie. Passwords and account tokens are never stored in browser local storage.</p>
+    </section>
+  </main>
+  <script>
+    (()=>{'use strict';let mode='login';const $=id=>document.getElementById(id),form=$('authForm'),message=$('message'),button=$('submitButton');
+      function select(next){mode=next;const register=mode==='register';$('loginTab').classList.toggle('active',!register);$('registerTab').classList.toggle('active',register);$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('heading').textContent=register?'Create your account':'Welcome back';$('subheading').textContent=register?'Accept the privacy policy to open your workspace.':'Sign in to open your market workspace.';$('confirmField').hidden=!register;$('privacyField').hidden=!register;$('password').autocomplete=register?'new-password':'current-password';$('passwordHint').textContent=register?'Use 12–128 characters. A password manager is recommended.':'Ten failed attempts in one hour temporarily lock the account.';button.textContent=register?'Create account':'Sign in';message.textContent='';}
+      $('loginTab').onclick=()=>select('login');$('registerTab').onclick=()=>select('register');
+      if(location.protocol==='file:'){message.textContent='This secure app must be opened through its local server. Double-click start-market-app.cmd in the same folder, then use http://localhost:4173.';button.disabled=true;}
+      form.onsubmit=async event=>{event.preventDefault();if(location.protocol==='file:')return;message.textContent='';const email=$('email').value.trim(),password=$('password').value;if(password.length<12||password.length>128){message.textContent='Password must contain 12 to 128 characters.';return;}if(mode==='register'&&password!==$('confirmPassword').value){message.textContent='Passwords do not match.';return;}if(mode==='register'&&!$('acceptedPrivacy').checked){message.textContent='Accept the privacy policy to register.';return;}button.disabled=true;button.textContent=mode==='register'?'Creating account…':'Signing in…';try{const response=await fetch(`/api/${mode}`,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,acceptedPrivacy:mode==='register'&&$('acceptedPrivacy').checked})});const data=await response.json();if(!response.ok){if(response.status===429&&data.retryAfter)throw new Error(`Too many failed attempts. Try again in about ${Math.ceil(data.retryAfter/60)} minute(s).`);throw new Error(data.error||'The request failed.');}location.assign('/app');}catch(error){message.textContent=error instanceof TypeError?'The application server is not running. Start it with start-market-app.cmd, then reload this page.':error.message||'The request failed.';}finally{button.disabled=false;button.textContent=mode==='register'?'Create account':'Sign in';}};
+    })();
+  </script>
+</body>
+</html>

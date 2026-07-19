@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: nasdaqistan-intel
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_MASTER_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/secure-market.sqlite
+      - key: TRUST_PROXY
+        value: true
+      - key: HOSTING_PROVIDER
+        value: Render, Frankfurt region
+      - key: SITE_OPERATOR_NAME
+        sync: false
+      - key: PRIVACY_CONTACT_EMAIL
+        sync: false
+      - key: LEGAL_BASIS
+        sync: false
+    disk:
+      name: account-data
+      mountPath: /var/data
+      sizeGB: 1

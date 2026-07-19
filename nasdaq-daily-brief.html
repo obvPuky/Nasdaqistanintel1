@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>NasdaqistanIntel</title>
+  <style>
+    :root {
+      --ink: #15261f;
+      --muted: #68766f;
+      --soft: #eef2ed;
+      --paper: #f7f8f4;
+      --card: #ffffff;
+      --line: #dce3dc;
+      --green: #173f32;
+      --mint: #b9f2d1;
+      --blue: #5e7dd8;
+      --blue-soft: #e8edff;
+      --amber: #d39a42;
+      --amber-soft: #fff1d6;
+      --rose: #b85f68;
+      --rose-soft: #fce7e9;
+      --shadow: 0 18px 45px rgba(28, 51, 42, .08);
+      --radius: 22px;
+    }
+
+    [data-theme="dark"] {
+      --ink: #eef5ef;
+      --muted: #9baba2;
+      --soft: #1e2b26;
+      --paper: #101713;
+      --card: #17211d;
+      --line: #2b3a33;
+      --green: #b9f2d1;
+      --mint: #244f3d;
+      --blue: #8ca7f6;
+      --blue-soft: #263451;
+      --amber: #e4b86e;
+      --amber-soft: #3c3020;
+      --rose: #e0838d;
+      --rose-soft: #41272b;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .shell { width: min(1440px, calc(100% - 32px)); margin: 0 auto; padding-bottom: 64px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      padding: 14px 0;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--card);
+      font-weight: 850;
+      letter-spacing: -.06em;
+    }
+    [data-theme="dark"] .brand-mark { color: #112019; }
+    .brand strong { display: block; font-size: 15px; letter-spacing: -.01em; }
+    .brand small { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      min-height: 42px;
+      padding: 0 15px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+    .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent); outline-offset: 2px; }
+    .btn-primary { background: var(--green); border-color: var(--green); color: var(--card); }
+    [data-theme="dark"] .btn-primary { color: #112019; }
+    .btn-quiet { background: transparent; }
+    .icon-btn { width: 42px; padding: 0; font-size: 17px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr);
+      gap: 18px;
+      padding: 34px 0 18px;
+    }
+    .hero-main, .hero-side {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-main {
+      min-height: 330px;
+      padding: clamp(28px, 5vw, 62px);
+      color: #f3f8f4;
+      background:
+        radial-gradient(circle at 84% 20%, rgba(185, 242, 209, .2), transparent 25%),
+        linear-gradient(135deg, #14251f 0%, #1b4435 100%);
+      position: relative;
+    }
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -70px;
+      bottom: -110px;
+      border: 1px solid rgba(185, 242, 209, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(185, 242, 209, .04), 0 0 0 76px rgba(185, 242, 209, .03);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; color: #a9c0b5; }
+    .hero h1 { max-width: 800px; margin: 20px 0 16px; font-size: clamp(38px, 5vw, 68px); line-height: .98; letter-spacing: -.055em; }
+    .hero-copy { max-width: 700px; color: #c7d4cd; font-size: 16px; margin: 0; }
+    .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+    .hero-chip { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); border-radius: 999px; padding: 8px 12px; font-size: 12px; color: #e1ebe6; }
+
+    .hero-side { background: var(--card); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .source-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .source-status { display: flex; align-items: center; gap: 10px; font-weight: 760; font-size: 13px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+    .dot.live { background: #2c8c64; box-shadow: 0 0 0 5px color-mix(in srgb, #2c8c64 18%, transparent); }
+    .dot.demo { background: var(--blue); box-shadow: 0 0 0 5px var(--blue-soft); }
+    .date-stamp { color: var(--muted); font-size: 12px; }
+    .clock { margin-top: 24px; }
+    .clock strong { display: block; font-size: 46px; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .clock span { color: var(--muted); font-size: 12px; }
+    .hero-side hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: 24px 0; }
+    .schedule { display: flex; gap: 12px; align-items: flex-start; }
+    .schedule-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--soft); }
+    .schedule strong { display: block; font-size: 13px; }
+    .schedule small { color: var(--muted); }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 13px 16px;
+      margin: 0 0 18px;
+      font-size: 13px;
+    }
+    .notice.hidden { display: none; }
+    .notice-copy { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .notice-copy strong { color: var(--ink); }
+
+    .workspace-tabs {
+      display: inline-flex;
+      gap: 5px;
+      padding: 5px;
+      margin: 0 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .workspace-tab {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .workspace-tab.active { background: var(--green); color: var(--card); }
+    [data-theme="dark"] .workspace-tab.active { color: #112019; }
+    .tab-panel[hidden], [hidden] { display: none !important; }
+
+    .range-panel {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto minmax(330px, auto);
+      align-items: center;
+      gap: 18px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(30, 47, 39, .035);
+    }
+    .range-intro strong { display: block; font-size: 13px; }
+    .range-intro span { color: var(--muted); font-size: 11px; }
+    .range-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+    .range-preset {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .range-preset.active { background: var(--green); border-color: var(--green); color: var(--card); }
+    [data-theme="dark"] .range-preset.active { color: #112019; }
+    .date-fields { display: flex; align-items: end; justify-content: flex-end; gap: 8px; }
+    .mini-field { display: grid; gap: 4px; }
+    .mini-field label { color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .date-input {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+
+    .calendar-card { overflow: hidden; }
+    .calendar-scroll { overflow-x: auto; }
+    .calendar-grid { min-width: 980px; }
+    .calendar-row {
+      display: grid;
+      grid-template-columns: 96px 72px 66px 92px minmax(280px, 1fr) 84px 84px 84px 120px;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .calendar-row:last-child { border-bottom: 0; }
+    .calendar-header { min-height: 40px; background: var(--soft); color: var(--muted); font-size: 9px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }
+    .calendar-event a { font-weight: 800; text-decoration: none; }
+    .calendar-event a:hover { text-decoration: underline; }
+    .calendar-event small { display: block; color: var(--muted); margin-top: 3px; }
+    .calendar-value { font-variant-numeric: tabular-nums; color: var(--muted); }
+    .currency-badge { display: inline-grid; place-items: center; width: 38px; height: 24px; border-radius: 7px; background: var(--blue-soft); color: var(--blue); font-weight: 850; }
+    .impact-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 780; text-transform: capitalize; }
+    .impact-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .impact-badge.high .impact-dot { background: var(--rose); box-shadow: 0 0 0 4px var(--rose-soft); }
+    .impact-badge.medium .impact-dot { background: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); }
+    .impact-badge.low .impact-dot { background: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+    .calendar-note { padding: 14px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+
+    .market-controls { padding: 20px; display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)) auto; gap: 12px; align-items: end; }
+    .market-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .market-kpi { padding: 16px; }
+    .market-kpi span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+    .market-kpi strong { display: block; margin-top: 7px; font-size: 21px; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .market-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, .7fr); gap: 16px; margin-top: 16px; }
+    .market-chart-card, .market-table-card { padding: 22px; min-height: 380px; }
+    .market-chart { width: 100%; height: 280px; margin-top: 16px; overflow: visible; }
+    .price-path { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .price-area { fill: color-mix(in srgb, var(--blue) 12%, transparent); }
+    .market-bars { margin-top: 14px; display: grid; gap: 0; }
+    .market-bar-row { display: grid; grid-template-columns: 1fr repeat(2, 70px); gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10px; }
+    .market-bar-row:first-child { color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .market-bar-row span:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .source-callout { margin-top: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); font-size: 10px; }
+
+    .section { margin-top: 18px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 26px 2px 12px; }
+    .section-head h2 { font-size: 20px; margin: 0; letter-spacing: -.03em; }
+    .section-head p { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
+    .freshness { color: var(--muted); font-size: 12px; }
+
+    .pulse-grid { display: grid; grid-template-columns: minmax(300px, 1.15fr) minmax(0, 2fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(30, 47, 39, .035); }
+    .signal-card { padding: 26px; min-height: 264px; display: grid; grid-template-columns: 135px 1fr; gap: 24px; align-items: center; }
+    .signal-gauge { position: relative; width: 135px; height: 135px; }
+    .signal-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .gauge-track { fill: none; stroke: var(--soft); stroke-width: 10; }
+    .gauge-value { fill: none; stroke: var(--blue); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .5s ease, stroke .3s ease; }
+    .gauge-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .gauge-center strong { font-size: 34px; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .gauge-center span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-top: 5px; }
+    .signal-copy .label { display: inline-flex; padding: 5px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 11px; text-transform: uppercase; font-weight: 850; letter-spacing: .07em; }
+    .signal-copy h3 { font-size: 24px; line-height: 1.08; margin: 15px 0 10px; letter-spacing: -.04em; }
+    .signal-copy p { color: var(--muted); margin: 0; font-size: 13px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .kpi { padding: 22px; min-height: 124px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+    .kpi-icon { width: 30px; height: 30px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; color: var(--ink); }
+    .kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -.045em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+    .kpi-note { color: var(--muted); font-size: 11px; }
+
+    .visual-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr); gap: 16px; }
+    .chart-card { padding: 24px; min-height: 340px; }
+    .chart-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .chart-title h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+    .chart-title p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .chart-meta { padding: 5px 8px; border-radius: 999px; background: var(--soft); font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .history-chart { width: 100%; height: 230px; margin-top: 18px; overflow: visible; }
+    .chart-empty { height: 220px; display: grid; place-content: center; text-align: center; color: var(--muted); font-size: 13px; }
+    .chart-empty strong { color: var(--ink); display: block; margin-bottom: 4px; }
+    .axis-line { stroke: var(--line); stroke-width: 1; }
+    .axis-label { fill: var(--muted); font-size: 10px; }
+    .history-path { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .history-area { fill: color-mix(in srgb, var(--blue) 13%, transparent); }
+    .history-dot { fill: var(--card); stroke: var(--blue); stroke-width: 3; }
+
+    .theme-list { display: grid; gap: 17px; margin-top: 24px; }
+    .bar-row { display: grid; grid-template-columns: 104px 1fr 30px; gap: 10px; align-items: center; font-size: 12px; }
+    .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; background: var(--blue); min-width: 0; transition: width .4s ease; }
+    .bar-value { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+    .company-card { padding: 24px; }
+    .company-list { margin-top: 16px; display: grid; gap: 4px; }
+    .company-row { display: grid; grid-template-columns: 44px 1fr 82px 58px; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .company-row:last-child { border: 0; }
+    .ticker { font-size: 12px; font-weight: 850; }
+    .impact-track { height: 7px; background: var(--soft); border-radius: 99px; position: relative; overflow: hidden; }
+    .impact-track::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--muted); opacity: .45; }
+    .impact-fill { position: absolute; top: 0; height: 100%; background: var(--blue); }
+    .company-mentions { font-size: 11px; color: var(--muted); text-align: right; }
+    .company-score { font-size: 12px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .score-neg { color: var(--rose); }
+    .score-pos { color: #317859; }
+    [data-theme="dark"] .score-pos { color: #86d0ad; }
+
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .insight-card { padding: 22px; min-height: 250px; }
+    .insight-card h3 { margin: 0; font-size: 15px; }
+    .insight-card > p { color: var(--muted); font-size: 11px; margin: 4px 0 16px; }
+    .insight-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .insight-item { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: flex-start; }
+    .insight-rank { width: 26px; height: 26px; border-radius: 9px; background: var(--soft); display: grid; place-items: center; color: var(--muted); font-size: 10px; font-weight: 800; }
+    .insight-item strong { display: block; font-size: 12px; line-height: 1.35; }
+    .insight-item small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    .insight-empty { color: var(--muted); font-size: 12px; padding: 20px 0; }
+
+    .article-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .select, .search {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 11px;
+      min-height: 38px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+    .search { width: min(250px, 42vw); }
+    .news-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .news-summary-item { padding: 13px 15px; }
+    .news-summary-item span { display: block; color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .news-summary-item strong { display: block; margin-top: 5px; font-size: 18px; letter-spacing: -.03em; }
+    .news-feed-card { overflow: hidden; }
+    .articles { overflow-x: auto; }
+    .news-table { min-width: 1010px; }
+    .news-row { display: grid; grid-template-columns: 72px 54px 92px 142px minmax(330px, 1fr) 96px 130px; gap: 10px; align-items: center; min-height: 62px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .news-row:last-child { border-bottom: 0; }
+    .news-header { min-height: 40px; background: var(--soft); color: var(--muted); font-size: 9px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }
+    .news-day { padding: 9px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--soft) 55%, transparent); color: var(--ink); font-size: 11px; font-weight: 850; }
+    .article-time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .article-main a, .article-main > span { display: inline-block; font-size: 12px; font-weight: 800; text-decoration: none; line-height: 1.35; }
+    .article-main a:hover { text-decoration: underline; }
+    .article-main p { color: var(--muted); font-size: 10px; margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .article-tickers { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ticker-chip { border-radius: 7px; padding: 4px 7px; background: var(--soft); font-size: 10px; font-weight: 800; }
+    .sentiment-pill { justify-self: start; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 850; text-transform: uppercase; letter-spacing: .05em; }
+    .sentiment-pill.positive { background: color-mix(in srgb, #4d9a76 16%, transparent); color: #317859; }
+    .sentiment-pill.negative { background: var(--rose-soft); color: var(--rose); }
+    .sentiment-pill.neutral { background: var(--soft); color: var(--muted); }
+    .news-source { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .provider-lock { display: inline-flex; align-items: center; gap: 6px; color: #317859; font-size: 10px; font-weight: 800; }
+    [data-theme="dark"] .provider-lock { color: #86d0ad; }
+
+    .empty-state { padding: 52px 24px; text-align: center; }
+    .empty-icon { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 17px; background: var(--soft); display: grid; place-items: center; font-size: 21px; }
+    .empty-state h3 { margin: 0; font-size: 16px; }
+    .empty-state p { color: var(--muted); max-width: 500px; margin: 7px auto 18px; font-size: 12px; }
+
+    .footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 26px 2px 0; color: var(--muted); font-size: 11px; }
+    .footer strong { color: var(--ink); }
+    .footer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    dialog { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(620px, calc(100% - 26px)); }
+    dialog::backdrop { background: rgba(12, 22, 17, .55); backdrop-filter: blur(7px); }
+    .modal { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 28px 80px rgba(0,0,0,.25); overflow: hidden; }
+    .modal-head, .modal-foot { padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .modal-head { border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 18px; }
+    .modal-head p { color: var(--muted); font-size: 11px; margin: 3px 0 0; }
+    .modal-body { padding: 22px; display: grid; gap: 18px; max-height: 70vh; overflow: auto; }
+    .modal-foot { border-top: 1px solid var(--line); justify-content: flex-end; }
+    .field { display: grid; gap: 7px; }
+    .field label { font-size: 12px; font-weight: 750; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .field small { color: var(--muted); font-size: 10px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .check-row { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; color: var(--muted); }
+    .check-row input { margin-top: 3px; }
+    .toast {
+      position: fixed;
+      z-index: 50;
+      right: 18px;
+      bottom: 18px;
+      max-width: 360px;
+      padding: 13px 16px;
+      background: var(--ink);
+      color: var(--card);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 1040px) {
+      .hero, .pulse-grid, .visual-grid { grid-template-columns: 1fr; }
+      .hero-side { min-height: 220px; }
+      .range-panel { grid-template-columns: 1fr; align-items: start; }
+      .date-fields { justify-content: flex-start; }
+      .market-controls { grid-template-columns: 1fr 1fr; }
+      .market-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .market-layout { grid-template-columns: 1fr; }
+      .insight-grid { grid-template-columns: 1fr 1fr; }
+      .insight-card:last-child { grid-column: 1 / -1; }
+      .news-summary { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 20px, 1440px); }
+      .brand small, .desktop-label { display: none; }
+      .hero { padding-top: 18px; }
+      .hero-main { min-height: 360px; padding: 32px 24px; }
+      .hero h1 { font-size: 46px; }
+      .signal-card { grid-template-columns: 1fr; text-align: center; }
+      .signal-gauge { margin: 0 auto; }
+      .kpi-grid, .insight-grid { grid-template-columns: 1fr; }
+      .insight-card:last-child { grid-column: auto; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .article-toolbar { width: 100%; }
+      .search { flex: 1; width: auto; min-width: 140px; }
+      .notice { align-items: flex-start; flex-direction: column; }
+      .workspace-tabs { display: flex; width: 100%; overflow-x: auto; }
+      .workspace-tab { flex: 1 0 auto; }
+      .market-controls { grid-template-columns: 1fr; }
+      .market-kpis { grid-template-columns: 1fr 1fr; }
+      .date-fields { width: 100%; flex-wrap: wrap; }
+      .mini-field { flex: 1; min-width: 128px; }
+      .date-input { width: 100%; }
+      .field-row { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div><strong>NasdaqistanIntel</strong><small>NASDAQ intelligence desk</small></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" id="refreshButton" type="button"><span id="refreshIcon" aria-hidden="true">↻</span><span id="refreshLabel">Refresh brief</span></button>
+        <button class="btn icon-btn" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
+        <button class="btn icon-btn" id="settingsButton" type="button" aria-label="Open settings">⚙</button>
+        <button class="btn btn-quiet" id="logoutButton" type="button" hidden><span id="accountLabel">Log out</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-main">
+          <div class="eyebrow">Daily market intelligence</div>
+          <h1 id="pageTitle">Read the market before it reads you.</h1>
+          <p class="hero-copy" id="heroCopy">Turn the latest NASDAQ-linked headlines into a clear pulse on sentiment, catalysts, risk, and company-level attention.</p>
+          <div class="hero-meta">
+            <span class="hero-chip" id="lookbackChip">Last 24 hours</span>
+            <span class="hero-chip" id="watchlistChip">30 companies watched</span>
+            <span class="hero-chip">News signal, not investment advice</span>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="Market clock">
+          <div>
+            <div class="source-row">
+              <div class="source-status"><span class="dot" id="sourceDot"></span><span id="sourceName">No source connected</span></div>
+              <span class="date-stamp" id="todayDate"></span>
+            </div>
+            <div class="clock"><strong id="marketClock">--:--</strong><span>New York market time</span></div>
+          </div>
+          <div>
+            <hr>
+            <div class="schedule">
+              <div class="schedule-icon" aria-hidden="true">◷</div>
+              <div><strong id="marketStatus">Checking market schedule</strong><small id="marketStatusNote">Schedule indicator only; not a live exchange status.</small></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <nav class="workspace-tabs" role="tablist" aria-label="Market analysis views">
+        <button class="workspace-tab active" id="newsTabButton" type="button" role="tab" aria-selected="true" aria-controls="newsTab" data-workspace-tab="news">News desk</button>
+        <button class="workspace-tab" id="calendarTabButton" type="button" role="tab" aria-selected="false" aria-controls="calendarTab" data-workspace-tab="calendar">Macro calendar</button>
+        <button class="workspace-tab" id="marketTabButton" type="button" role="tab" aria-selected="false" aria-controls="marketTab" data-workspace-tab="market">Market data</button>
+        <button class="workspace-tab" id="vixTabButton" type="button" role="tab" aria-selected="false" aria-controls="vixTab" data-workspace-tab="vix">VIX weekly</button>
+      </nav>
+
+      <section class="range-panel" id="newsRangePanel" aria-label="News date range">
+        <div class="range-intro"><strong>News period</strong><span id="rangeSummary">Latest 24 hours</span></div>
+        <div class="range-presets" aria-label="Date presets">
+          <button class="range-preset active" type="button" data-hours="24">24H</button>
+          <button class="range-preset" type="button" data-hours="168">7D</button>
+          <button class="range-preset" type="button" data-hours="720">30D</button>
+        </div>
+        <div class="date-fields">
+          <div class="mini-field"><label for="dateFrom">From</label><input class="date-input" id="dateFrom" type="date"></div>
+          <div class="mini-field"><label for="dateTo">To</label><input class="date-input" id="dateTo" type="date"></div>
+          <button class="btn" id="loadDatesButton" type="button">Load dates</button>
+        </div>
+      </section>
+
+      <div class="tab-panel" id="newsTab" role="tabpanel" aria-labelledby="newsTabButton">
+
+      <div class="notice" id="connectionNotice">
+        <div class="notice-copy"><span aria-hidden="true">◇</span><span><strong>Live feed ready.</strong> Refresh to retrieve NASDAQ coverage through the server-managed news connection—no visitor API key required.</span></div>
+        <div class="top-actions"><button class="btn btn-quiet" id="demoButton" type="button">Preview sample</button><button class="btn" id="connectButton" type="button">Feed settings</button></div>
+      </div>
+
+      <section class="section" aria-labelledby="pulseHeading">
+        <div class="section-head">
+          <div><h2 id="pulseHeading">Selected-period pulse</h2><p>Weighted across article recency, relevance, and sentiment.</p></div>
+          <span class="freshness" id="freshness">Waiting for news</span>
+        </div>
+        <div class="pulse-grid">
+          <article class="card signal-card">
+            <div class="signal-gauge" aria-label="NASDAQ news sentiment score">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-value" id="gaugeValue" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+              </svg>
+              <div class="gauge-center"><strong id="signalScore">—</strong><span>news pulse</span></div>
+            </div>
+            <div class="signal-copy">
+              <span class="label" id="signalLabel">Awaiting data</span>
+              <h3 id="signalHeadline">Refresh the provider feed to build the selected brief.</h3>
+              <p id="signalNarrative">The pulse combines provider sentiment with local recency and relevance weighting. It does not predict price direction.</p>
+            </div>
+          </article>
+          <div class="kpi-grid">
+            <article class="card kpi"><div class="kpi-top"><span>Relevant coverage</span><span class="kpi-icon">▤</span></div><div><div class="kpi-value" id="coverageKpi">—</div><div class="kpi-note" id="coverageNote">Articles in the selected window</div></div></article>
+            <article class="card kpi"><div class="kpi-top"><span>Companies in focus</span><span class="kpi-icon">◎</span></div><div><div class="kpi-value" id="companiesKpi">—</div><div class="kpi-note" id="companiesNote">Watched tickers with coverage</div></div></article>
+            <article class="card kpi"><div class="kpi-top"><span>Downside pressure</span><span class="kpi-icon">↘</span></div><div><div class="kpi-value" id="riskKpi">—</div><div class="kpi-note" id="riskNote">Negative share × intensity</div></div></article>
+            <article class="card kpi"><div class="kpi-top"><span>Signal confidence</span><span class="kpi-icon">◫</span></div><div><div class="kpi-value" id="confidenceKpi">—</div><div class="kpi-note" id="confidenceNote">Coverage, diversity, and relevance</div></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="movementHeading">
+        <div class="section-head"><div><h2 id="movementHeading">Movement & drivers</h2><p>Daily news tone over time and the themes shaping it.</p></div></div>
+        <div class="visual-grid">
+          <article class="card chart-card">
+            <div class="chart-title"><div><h3>Daily NASDAQ news pulse</h3><p id="historySubtitle">Weighted score, −100 bearish to +100 bullish · saved daily snapshots</p></div><span class="chart-meta" id="historyMeta">0 days</span></div>
+            <div id="historyChartWrap" class="chart-empty"><div><strong>No history yet</strong>Refresh provider news each day to build the trend.</div></div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-title"><div><h3>Leading news themes</h3><p>Article count by classified catalyst or risk</p></div><span class="chart-meta" id="themesMeta">0 articles</span></div>
+            <div class="theme-list" id="themeList"><div class="chart-empty"><div><strong>No themes yet</strong>Refresh the feed to reveal the day’s drivers.</div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="companiesHeading">
+        <div class="section-head"><div><h2 id="companiesHeading">Companies in focus</h2><p>Company-level news impact, weighted by relevance and recency.</p></div><span class="freshness">Score is news tone, not expected return</span></div>
+        <article class="card company-card"><div class="company-list" id="companyList"><div class="empty-state"><div class="empty-icon">◎</div><h3>No company signals yet</h3><p>Relevant tickers will appear after the provider feed is refreshed.</p></div></div></article>
+      </section>
+
+      <section class="section" aria-labelledby="briefHeading">
+        <div class="section-head"><div><h2 id="briefHeading">Decision brief</h2><p>A deterministic read of the strongest signals in the current feed.</p></div></div>
+        <div class="insight-grid">
+          <article class="card insight-card"><h3>Constructive catalysts</h3><p>Highest-impact positive headlines</p><ol class="insight-list" id="catalystList"><li class="insight-empty">No catalysts identified yet.</li></ol></article>
+          <article class="card insight-card"><h3>Risk radar</h3><p>Highest-impact negative headlines</p><ol class="insight-list" id="riskList"><li class="insight-empty">No material risks identified yet.</li></ol></article>
+          <article class="card insight-card"><h3>What to watch next</h3><p>Follow-up checks suggested by the pattern</p><ol class="insight-list" id="watchList"><li class="insight-empty">Refresh news to generate a watchlist.</li></ol></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="articlesHeading">
+        <div class="section-head">
+          <div><h2 id="articlesHeading">NASDAQ news calendar</h2><p>A time-ordered, impact-ranked view inspired by economic calendar workflows.</p></div>
+          <div class="article-toolbar">
+            <label class="sr-only" for="articleSearch">Search articles</label><input class="search" id="articleSearch" type="search" placeholder="Search title, source, ticker">
+            <label class="sr-only" for="newsImpactFilter">Filter impact</label><select class="select" id="newsImpactFilter"><option value="all">All impact</option><option value="high">High impact</option><option value="medium">Medium impact</option><option value="low">Low impact</option></select>
+            <label class="sr-only" for="sentimentFilter">Filter sentiment</label><select class="select" id="sentimentFilter"><option value="all">All sentiment</option><option value="positive">Positive</option><option value="neutral">Neutral</option><option value="negative">Negative</option></select>
+            <label class="sr-only" for="newsSort">Sort news</label><select class="select" id="newsSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="impact">Highest impact</option></select>
+          </div>
+        </div>
+        <div class="news-summary" aria-label="News calendar summary">
+          <article class="card news-summary-item"><span>Visible events</span><strong id="newsRowsCount">0</strong></article>
+          <article class="card news-summary-item"><span>High impact</span><strong id="newsHighCount">0</strong></article>
+          <article class="card news-summary-item"><span>Sources</span><strong id="newsSourcesCount">0</strong></article>
+          <article class="card news-summary-item"><span>Feed policy</span><strong class="provider-lock">● Provider-only</strong></article>
+        </div>
+        <article class="card news-feed-card">
+          <div class="articles" id="articleList">
+            <div class="empty-state"><div class="empty-icon">▤</div><h3>Your provider feed is empty</h3><p>Refresh the read-only news feed or load the clearly labeled sample to preview the workflow.</p><div class="top-actions" style="justify-content:center"><button class="btn btn-primary" type="button" id="emptyConnectButton">Feed settings</button><button class="btn" type="button" id="emptyDemoButton">Load sample</button></div></div>
+          </div>
+          <div class="calendar-note">Times are shown in New York time. Impact and tone are transparent headline-derived classifications, not price forecasts. Only server-approved provider feeds are accepted.</div>
+        </article>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="calendarTab" role="tabpanel" aria-labelledby="calendarTabButton" hidden>
+        <section class="section" aria-labelledby="calendarHeading">
+          <div class="section-head">
+            <div><h2 id="calendarHeading">Macro event calendar</h2><p>A calendar-style view of macro-sensitive stories in the selected news period.</p></div>
+            <div class="article-toolbar">
+              <label class="sr-only" for="macroImpactFilter">Filter macro impact</label>
+              <select class="select" id="macroImpactFilter"><option value="all">All impact</option><option value="high">High impact</option><option value="medium">Medium impact</option><option value="low">Low impact</option></select>
+              <span class="chart-meta" id="macroEventCount">0 events</span>
+            </div>
+          </div>
+          <article class="card calendar-card">
+            <div class="calendar-scroll">
+              <div class="calendar-grid">
+                <div class="calendar-row calendar-header"><span>Date</span><span>Time ET</span><span>Currency</span><span>Impact</span><span>Event</span><span>Actual</span><span>Forecast</span><span>Previous</span><span>Source</span></div>
+                <div id="macroCalendarList"><div class="empty-state"><div class="empty-icon">◷</div><h3>No macro events yet</h3><p>Load NASDAQ news to identify Fed, inflation, labor, GDP, yields, and other macro-sensitive stories.</p></div></div>
+              </div>
+            </div>
+            <div class="calendar-note">This is a news-derived macro calendar, not an official economic-release schedule. Actual, forecast, and previous values remain blank unless supplied by the source.</div>
+          </article>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="marketTab" role="tabpanel" aria-labelledby="marketTabButton" hidden>
+        <section class="section" aria-labelledby="marketDataHeading">
+          <div class="section-head"><div><h2 id="marketDataHeading">Intraday market data</h2><p>Historical OHLCV bars through the protected server connection.</p></div><span class="freshness" id="marketDataStatus">Server connection ready</span></div>
+          <article class="card market-controls">
+            <div class="field"><label for="marketSymbol">Symbol</label><input id="marketSymbol" value="IBM" autocomplete="off"></div>
+            <div class="field"><label for="marketInterval">Interval</label><select id="marketInterval"><option value="1min">1 minute</option><option value="5min" selected>5 minutes</option><option value="15min">15 minutes</option><option value="30min">30 minutes</option><option value="60min">60 minutes</option></select></div>
+            <div class="field"><label for="marketMonth">Month</label><input id="marketMonth" type="month" value="2009-01" min="2000-01"></div>
+            <div class="field"><label>Connection</label><div class="source-callout">Managed by the server</div><small>No visitor API key is required.</small></div>
+            <button class="btn btn-primary" id="loadMarketDataButton" type="button">Load market data</button>
+          </article>
+          <div class="market-kpis">
+            <article class="card market-kpi"><span>Bars</span><strong id="marketBarsKpi">—</strong></article>
+            <article class="card market-kpi"><span>Open</span><strong id="marketOpenKpi">—</strong></article>
+            <article class="card market-kpi"><span>Close</span><strong id="marketCloseKpi">—</strong></article>
+            <article class="card market-kpi"><span>High</span><strong id="marketHighKpi">—</strong></article>
+            <article class="card market-kpi"><span>Low</span><strong id="marketLowKpi">—</strong></article>
+            <article class="card market-kpi"><span>Volume</span><strong id="marketVolumeKpi">—</strong></article>
+          </div>
+          <div class="market-layout">
+            <article class="card market-chart-card">
+              <div class="chart-title"><div><h3 id="marketChartTitle">IBM intraday close</h3><p id="marketChartSubtitle">5-minute bars · January 2009 · load the demo endpoint to begin</p></div><span class="chart-meta" id="marketChartMeta">No data</span></div>
+              <div class="chart-empty" id="marketChartWrap"><div><strong>Demo request configured</strong>Select “Load market data” to call the supplied Alpha Vantage endpoint.</div></div>
+              <div class="source-callout">Default request: <strong>TIME_SERIES_INTRADAY · IBM · 5min · 2009-01 · full · demo</strong>. The provider currently restricts the public demo response; historical intraday access may require an eligible personal key.</div>
+            </article>
+            <article class="card market-table-card">
+              <div class="chart-title"><div><h3>Latest bars in range</h3><p>Exact close and volume lookup</p></div></div>
+              <div class="market-bars" id="marketBarsTable"><div class="chart-empty"><div><strong>No bars loaded</strong>The latest observations will appear here.</div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="vixTab" role="tabpanel" aria-labelledby="vixTabButton" hidden>
+        <section class="section" aria-labelledby="vixHeading">
+          <div class="section-head"><div><h2 id="vixHeading">Cboe VIX weekly</h2><p>Long-run weekly OHLC history from the authenticated server-side Alpha Vantage connection.</p></div><div class="top-actions"><span class="freshness" id="vixStatus">Ready to load</span><button class="btn btn-primary" id="loadVixButton" type="button">Load VIX</button></div></div>
+          <div class="market-kpis">
+            <article class="card market-kpi"><span>Observations</span><strong id="vixRowsKpi">—</strong></article>
+            <article class="card market-kpi"><span>Latest close</span><strong id="vixCloseKpi">—</strong></article>
+            <article class="card market-kpi"><span>Latest change</span><strong id="vixChangeKpi">—</strong></article>
+            <article class="card market-kpi"><span>52-week high</span><strong id="vixHighKpi">—</strong></article>
+            <article class="card market-kpi"><span>52-week low</span><strong id="vixLowKpi">—</strong></article>
+            <article class="card market-kpi"><span>Interval</span><strong>Weekly</strong></article>
+          </div>
+          <div class="market-layout">
+            <article class="card market-chart-card">
+              <div class="chart-title"><div><h3>VIX weekly close</h3><p>Focused scale · latest 260 observations shown</p></div><span class="chart-meta" id="vixChartMeta">No data</span></div>
+              <div class="chart-empty" id="vixChartWrap"><div><strong>Authenticated market feed</strong>Load the VIX series after signing in.</div></div>
+              <div class="source-callout">Server request: <strong>INDEX_DATA · VIX · weekly</strong>. The configured `demo` credential is public; Alpha Vantage classifies this endpoint as premium and may require an eligible key.</div>
+            </article>
+            <article class="card market-table-card">
+              <div class="chart-title"><div><h3>Latest VIX weeks</h3><p>Exact close lookup</p></div></div>
+              <div class="market-bars" id="vixBarsTable"><div class="chart-empty"><div><strong>No VIX data loaded</strong>The latest weeks will appear here.</div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div><strong>Method:</strong> Provider sentiment or a transparent keyword fallback, weighted by recency and ticker relevance. News analysis can be incomplete or wrong and is not investment advice.</div>
+      <div class="footer-actions"><a class="btn btn-quiet" href="/privacy" target="_blank" rel="noopener">Privacy policy</a><button class="btn btn-quiet" id="exportButton" type="button">Export brief</button><button class="btn btn-quiet" id="exportDataButton" type="button">Export data</button><button class="btn btn-quiet" id="clearButton" type="button">Clear local data</button></div>
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form class="modal" id="settingsForm" method="dialog">
+      <div class="modal-head"><div><h2>News preferences</h2><p>Configure the daily NASDAQ brief. The data connection is managed by the server.</p></div><button class="btn icon-btn" value="cancel" aria-label="Close settings">×</button></div>
+      <div class="modal-body">
+        <div class="source-callout"><strong>No API key needed in this browser.</strong> The default connection combines public keyless RSS feeds, with GDELT as a fallback. A site owner can optionally configure premium providers on the server.</div>
+        <div class="field-row">
+          <div class="field"><label for="lookback">Default news window</label><select id="lookback"><option value="12">Last 12 hours</option><option value="24">Last 24 hours</option><option value="48">Last 48 hours</option><option value="72">Last 72 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option></select></div>
+          <div class="field"><label for="maxArticles">Maximum articles</label><select id="maxArticles"><option value="50">50 articles</option><option value="100">100 articles</option><option value="200">200 articles</option><option value="500">500 articles</option><option value="1000">1,000 articles</option></select></div>
+        </div>
+        <div class="field"><label for="watchlistInput">NASDAQ watchlist</label><textarea id="watchlistInput" spellcheck="false"></textarea><small>Comma-separated ticker symbols. News is kept when at least one listed ticker is relevant or NASDAQ is named directly.</small></div>
+        <label class="check-row"><input id="autoRefresh" type="checkbox"><span>Refresh automatically once per calendar day when the app is opened.</span></label>
+      </div>
+      <div class="modal-foot"><button class="btn" value="cancel">Cancel</button><button class="btn btn-primary" value="default" id="saveSettingsButton">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const DEFAULT_WATCHLIST = ['AAPL','MSFT','NVDA','AMZN','META','GOOGL','GOOG','AVGO','TSLA','COST','NFLX','AMD','ADBE','QCOM','INTU','AMGN','CSCO','TMUS','PEP','ISRG','MU','BKNG','ADP','LRCX','GILD','PANW','CRWD','MELI','MAR','ABNB'];
+    const STORAGE = { settings: 'nasdaqBrief.settings.v1', articles: 'nasdaqBrief.articles.v1', history: 'nasdaqBrief.history.v1', lastFetch: 'nasdaqBrief.lastFetch.v1', theme: 'nasdaqBrief.theme.v1' };
+    const LEGACY_API_KEY_STORAGE = 'nasdaqBrief.apiKey.v1';
+    const THEMES = [
+      { name: 'AI & semis', words: ['artificial intelligence',' ai ','chip','semiconductor','gpu','data center','nvidia','amd','broadcom'] },
+      { name: 'Earnings', words: ['earnings','revenue','guidance','quarter','profit','margin','eps','forecast'] },
+      { name: 'Macro & rates', words: ['federal reserve',' fed ','interest rate','inflation','jobs report','treasury','gdp','macro'] },
+      { name: 'Cloud & software', words: ['cloud','software','subscription','saas','cybersecurity','platform'] },
+      { name: 'Regulation', words: ['regulator','regulation','antitrust','lawsuit','probe','court','ban','compliance'] },
+      { name: 'Deals & capital', words: ['acquisition','merger','buyback','offering','ipo','investment','partnership'] },
+      { name: 'Consumer', words: ['consumer','retail','demand','spending','subscriber','advertising'] },
+      { name: 'Product & supply', words: ['launch','product','shipment','supply chain','production','recall','outage'] }
+    ];
+    const POSITIVE = ['beat','beats','surge','rally','raise','raises','growth','record','upgrade','strong','profit','partnership','approval','buyback','optimistic','outperform','expand','launch','wins','accelerates','rebound','gain'];
+    const NEGATIVE = ['miss','misses','fall','falls','drop','cut','cuts','warning','probe','lawsuit','downgrade','weak','loss','delay','risk','ban','recall','layoff','decline','outage','slump','fraud','antitrust'];
+    const MACRO_RULES = {
+      high: ['federal reserve','fomc','interest rate','rate decision','cpi','inflation','pce','nonfarm payroll','payrolls','jobs report','unemployment','gdp','central bank'],
+      medium: ['treasury','yield','retail sales','consumer confidence','pmi','manufacturing','housing','durable goods','jobless claims','trade balance','fiscal policy'],
+      low: ['economy','economic','macro','regulator','regulation','tax','government spending','currency','dollar']
+    };
+    const state = {
+      settings: { lookback: 24, rangeMode: 'rolling', dateFrom: '', dateTo: '', maxArticles: 100, watchlist: DEFAULT_WATCHLIST, autoRefresh: false },
+      articles: [], history: [], source: 'none', loading: false, lastUpdated: null, analysis: null, keySlot: null,
+      activeTab: 'news', macroImpact: 'all', newsImpact: 'all', newsSort: 'newest', marketData: [], marketMeta: null, marketLoading: false,
+      vixData: [], vixLoading: false, csrfToken: '', accountEmail: ''
+    };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      settingsDialog: $('settingsDialog'), settingsForm: $('settingsForm'),
+      lookback: $('lookback'), maxArticles: $('maxArticles'), watchlistInput: $('watchlistInput'), autoRefresh: $('autoRefresh'),
+      refreshButton: $('refreshButton'), refreshIcon: $('refreshIcon'), refreshLabel: $('refreshLabel'), toast: $('toast'), articleList: $('articleList'),
+      articleSearch: $('articleSearch'), sentimentFilter: $('sentimentFilter'), newsImpactFilter: $('newsImpactFilter'), newsSort: $('newsSort'), dateFrom: $('dateFrom'), dateTo: $('dateTo'), loadDatesButton: $('loadDatesButton'),
+      macroImpactFilter: $('macroImpactFilter'), macroCalendarList: $('macroCalendarList'), marketSymbol: $('marketSymbol'), marketInterval: $('marketInterval'), marketMonth: $('marketMonth'),
+      loadMarketDataButton: $('loadMarketDataButton'), marketChartWrap: $('marketChartWrap'), marketBarsTable: $('marketBarsTable'),
+      loadVixButton: $('loadVixButton'), vixChartWrap: $('vixChartWrap'), vixBarsTable: $('vixBarsTable'), logoutButton: $('logoutButton')
+    };
+
+    function safeParse(value, fallback) { try { return JSON.parse(value) ?? fallback; } catch { return fallback; } }
+    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function mean(values) { return values.length ? values.reduce((a,b) => a + b, 0) / values.length : 0; }
+    function esc(value = '') { return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+    function safeUrl(value) { try { const u = new URL(value); return ['http:','https:'].includes(u.protocol) ? u.href : '#'; } catch { return '#'; } }
+    function uid(value) { let hash = 0; for (const ch of value) hash = ((hash << 5) - hash + ch.charCodeAt(0)) | 0; return Math.abs(hash).toString(36); }
+    function formatNumber(value) { return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value); }
+    function formatDate(date, opts = {}) { return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', ...opts }).format(date); }
+    function formatDateTime(date) { return new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }).format(date); }
+
+    function loadState() {
+      localStorage.removeItem(LEGACY_API_KEY_STORAGE); sessionStorage.removeItem(LEGACY_API_KEY_STORAGE);
+      const saved = safeParse(localStorage.getItem(STORAGE.settings), {});
+      state.settings = { ...state.settings, ...saved, watchlist: Array.isArray(saved.watchlist) && saved.watchlist.length ? saved.watchlist : DEFAULT_WATCHLIST };
+      state.articles = safeParse(localStorage.getItem(STORAGE.articles), []).filter(article => article && article.sourceType !== 'manual');
+      localStorage.setItem(STORAGE.articles, JSON.stringify(state.articles.slice(0,1000)));
+      state.history = safeParse(localStorage.getItem(STORAGE.history), []).slice(-45);
+      state.source = state.articles[0]?.sourceType || 'none';
+      state.lastUpdated = state.articles[0]?.loadedAt ? new Date(state.articles[0].loadedAt) : null;
+      const theme = localStorage.getItem(STORAGE.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      syncSettingsForm();
+    }
+
+    function dateKey(date) {
+      const y=date.getUTCFullYear(), m=String(date.getUTCMonth()+1).padStart(2,'0'), d=String(date.getUTCDate()).padStart(2,'0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getRangeBounds() {
+      if (state.settings.rangeMode === 'custom' && state.settings.dateFrom && state.settings.dateTo) {
+        return { start: new Date(`${state.settings.dateFrom}T00:00:00.000Z`), end: new Date(`${state.settings.dateTo}T23:59:59.999Z`) };
+      }
+      const end = new Date();
+      return { start: new Date(end.getTime() - Number(state.settings.lookback || 24) * 36e5), end };
+    }
+
+    function rangeLabel() {
+      if (state.settings.rangeMode === 'custom') {
+        const { start, end } = getRangeBounds();
+        if (dateKey(start) === dateKey(end)) return formatDate(start, { year:'numeric', timeZone:'UTC' });
+        return `${formatDate(start, { timeZone:'UTC' })} – ${formatDate(end, { year:'numeric', timeZone:'UTC' })}`;
+      }
+      const hours=Number(state.settings.lookback || 24);
+      return hours < 24 ? `Latest ${hours} hours` : hours === 24 ? 'Latest 24 hours' : `Latest ${Math.round(hours/24)} days`;
+    }
+
+    function syncRangeControls() {
+      const { start, end } = getRangeBounds();
+      const today=dateKey(new Date());
+      els.dateFrom.max=today; els.dateTo.max=today;
+      els.dateFrom.value=state.settings.rangeMode==='custom'?state.settings.dateFrom:dateKey(start);
+      els.dateTo.value=state.settings.rangeMode==='custom'?state.settings.dateTo:dateKey(end);
+      document.querySelectorAll('.range-preset').forEach(button => button.classList.toggle('active', state.settings.rangeMode==='rolling' && Number(button.dataset.hours)===Number(state.settings.lookback)));
+      $('rangeSummary').textContent=rangeLabel(); $('lookbackChip').textContent=rangeLabel();
+    }
+
+    function syncSettingsForm() {
+      els.lookback.value = String(state.settings.lookback);
+      els.maxArticles.value = String(state.settings.maxArticles); els.watchlistInput.value = state.settings.watchlist.join(', '); els.autoRefresh.checked = !!state.settings.autoRefresh;
+      syncRangeControls(); $('watchlistChip').textContent = `${state.settings.watchlist.length} companies watched`;
+    }
+
+    function saveSettings() {
+      const watchlist = [...new Set(els.watchlistInput.value.toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(x => /^[A-Z][A-Z0-9.-]{0,9}$/.test(x)))];
+      state.settings = { ...state.settings, lookback: Number(els.lookback.value), maxArticles: Number(els.maxArticles.value), watchlist: watchlist.length ? watchlist : DEFAULT_WATCHLIST, autoRefresh: els.autoRefresh.checked };
+      localStorage.setItem(STORAGE.settings, JSON.stringify(state.settings));
+      syncSettingsForm(); analyzeAndRender(); toast('Settings saved.');
+    }
+
+    function parseProviderTime(value) {
+      if (!value) return new Date();
+      if (/^\d{8}T\d{4,6}$/.test(value)) {
+        const y=value.slice(0,4), m=value.slice(4,6), d=value.slice(6,8), hh=value.slice(9,11), mm=value.slice(11,13), ss=value.slice(13,15)||'00';
+        return new Date(`${y}-${m}-${d}T${hh}:${mm}:${ss}Z`);
+      }
+      const date = new Date(value); return isNaN(date) ? new Date() : date;
+    }
+
+    function keywordScore(text) {
+      const hay = ` ${text.toLowerCase()} `;
+      const positive = POSITIVE.filter(w => hay.includes(w)).length;
+      const negative = NEGATIVE.filter(w => hay.includes(w)).length;
+      return clamp((positive - negative) / Math.max(4, positive + negative + 2), -.65, .65);
+    }
+
+    function normalizeProviderArticle(item, sourceType = 'api') {
+      const watched = new Set(state.settings.watchlist);
+      const tickerSignals = (item.ticker_sentiment || []).map(t => ({ ticker: String(t.ticker || '').toUpperCase(), relevance: Number(t.relevance_score || 0), sentiment: Number(t.ticker_sentiment_score || 0) })).filter(t => watched.has(t.ticker));
+      const title = String(item.title || 'Untitled article');
+      const summary = String(item.summary || '');
+      const score = Number.isFinite(Number(item.overall_sentiment_score)) ? Number(item.overall_sentiment_score) : keywordScore(`${title} ${summary}`);
+      const time = parseProviderTime(item.time_published || item.publishedAt || item.date);
+      return {
+        id: uid(`${item.url || title}|${time.toISOString()}`), title, summary, url: safeUrl(item.url || ''), source: String(item.source || item.source_domain || 'Provider feed'),
+        publishedAt: time.toISOString(), score: clamp(score, -1, 1), tickerSignals, topics: (item.topics || []).map(t => String(t.topic || '')).filter(Boolean),
+        sourceType, loadedAt: new Date().toISOString(), isDemo: sourceType === 'demo'
+      };
+    }
+
+    function isNasdaqRelevant(article) {
+      const text = `${article.title} ${article.summary}`.toUpperCase();
+      return article.tickerSignals.length > 0 || text.includes('NASDAQ') || state.settings.watchlist.some(t => new RegExp(`(^|[^A-Z])${t}([^A-Z]|$)`).test(text));
+    }
+
+    function articleWeight(article) {
+      const ageHours = Math.max(0, (Date.now() - new Date(article.publishedAt).getTime()) / 36e5);
+      const recency = Math.exp(-ageHours / 36);
+      const relevance = article.tickerSignals.length ? Math.max(...article.tickerSignals.map(t => t.relevance || .5)) : .5;
+      return .35 + .4 * recency + .25 * relevance;
+    }
+
+    function classifyThemes(article) {
+      const hay = ` ${article.title} ${article.summary} ${article.topics.join(' ')} `.toLowerCase();
+      return THEMES.filter(theme => theme.words.some(word => hay.includes(word))).map(theme => theme.name);
+    }
+
+    function buildAnalysis(articles) {
+      if (!articles.length) return null;
+      const weights = articles.map(articleWeight); const weightTotal = weights.reduce((a,b) => a+b, 0) || 1;
+      const rawScore = articles.reduce((sum, article, i) => sum + article.score * weights[i], 0) / weightTotal;
+      const pulse = Math.round(clamp(rawScore * 180, -100, 100));
+      const negative = articles.filter(a => a.score < -.08); const positive = articles.filter(a => a.score > .08);
+      const negativeIntensity = negative.length ? mean(negative.map(a => Math.abs(a.score))) : 0;
+      const riskPressure = Math.round(clamp((negative.length / articles.length) * negativeIntensity * 230, 0, 100));
+      const themes = Object.fromEntries(THEMES.map(t => [t.name, 0]));
+      articles.forEach(a => classifyThemes(a).forEach(t => themes[t]++));
+      const companies = {};
+      articles.forEach((article, i) => article.tickerSignals.forEach(t => {
+        companies[t.ticker] ||= { ticker: t.ticker, weighted: 0, weight: 0, mentions: 0, positives: 0, negatives: 0 };
+        const w = weights[i] * clamp(t.relevance || .5, .2, 1); const sentiment = Number.isFinite(t.sentiment) && Math.abs(t.sentiment) > .001 ? t.sentiment : article.score;
+        companies[t.ticker].weighted += sentiment * w; companies[t.ticker].weight += w; companies[t.ticker].mentions++;
+        if (sentiment > .08) companies[t.ticker].positives++; if (sentiment < -.08) companies[t.ticker].negatives++;
+      }));
+      const companyRows = Object.values(companies).map(c => ({ ...c, score: Math.round(clamp((c.weighted / Math.max(c.weight,.001)) * 180, -100, 100)) })).sort((a,b) => Math.max(Math.abs(b.score), b.mentions * 8) - Math.max(Math.abs(a.score), a.mentions * 8));
+      const uniqueSources = new Set(articles.map(a => a.source)).size; const avgRelevance = mean(articles.flatMap(a => a.tickerSignals.map(t => t.relevance)).filter(Number.isFinite));
+      const volumeScore = clamp(articles.length / 28, 0, 1); const diversityScore = clamp(uniqueSources / Math.min(12, Math.max(articles.length,1)), 0, 1);
+      const confidence = Math.round(clamp((.42 * volumeScore + .34 * diversityScore + .24 * (avgRelevance || .45)) * 100, 15, 96));
+      const rankedPositive = [...articles].filter(a => a.score > .08).sort((a,b) => b.score * articleWeight(b) - a.score * articleWeight(a));
+      const rankedNegative = [...articles].filter(a => a.score < -.08).sort((a,b) => a.score * articleWeight(a) - b.score * articleWeight(b));
+      return { pulse, rawScore, riskPressure, confidence, themes, companies: companyRows, positiveCount: positive.length, negativeCount: negative.length, uniqueSources, rankedPositive, rankedNegative };
+    }
+
+    function signalDescriptor(pulse) {
+      if (pulse >= 45) return { label: 'Strongly constructive', headline: 'Positive catalysts dominate the NASDAQ news cycle.', color: '#317859' };
+      if (pulse >= 15) return { label: 'Constructive', headline: 'The news balance leans positive, with risks still in view.', color: '#4f7d66' };
+      if (pulse > -15) return { label: 'Mixed', headline: 'The tape is processing competing catalysts and risks.', color: 'var(--blue)' };
+      if (pulse > -45) return { label: 'Cautious', headline: 'Risk-heavy headlines are outweighing constructive signals.', color: 'var(--amber)' };
+      return { label: 'Risk-off', headline: 'Negative catalysts are dominating the current news pulse.', color: 'var(--rose)' };
+    }
+
+    function buildNarrative(analysis) {
+      const topTheme = Object.entries(analysis.themes).sort((a,b) => b[1]-a[1])[0];
+      const topCompany = analysis.companies[0];
+      const parts = [];
+      if (topTheme?.[1]) parts.push(`${topTheme[0]} is the most visible theme across ${topTheme[1]} article${topTheme[1] === 1 ? '' : 's'}`);
+      if (topCompany) parts.push(`${topCompany.ticker} leads company attention with ${topCompany.mentions} mention${topCompany.mentions === 1 ? '' : 's'}`);
+      parts.push(`${analysis.negativeCount} of ${state.articles.length} relevant articles carry a negative signal`);
+      return `${parts.join('. ')}. Treat this as a news map, not a price forecast.`;
+    }
+
+    function setSourceUi() {
+      const dot = $('sourceDot'); dot.className = 'dot';
+      const names = { api: 'Verified provider feed', demo: 'Illustrative sample', none: 'Provider feed ready' };
+      $('sourceName').textContent = state.source==='api' && state.keySlot ? `${names.api} · ${state.keySlot}` : names[state.source] || names.none;
+      if (state.source === 'api') dot.classList.add('live');
+      if (state.source === 'demo') dot.classList.add('demo');
+      $('connectionNotice').classList.toggle('hidden', state.articles.length > 0 && state.source !== 'demo');
+      if (state.source === 'demo') {
+        $('connectionNotice').classList.remove('hidden');
+        $('connectionNotice').querySelector('.notice-copy').innerHTML = '<span aria-hidden="true">◇</span><span><strong>Sample mode.</strong> All displayed headlines are illustrative and not current market news.</span>';
+      } else {
+        $('connectionNotice').querySelector('.notice-copy').innerHTML = '<span aria-hidden="true">◇</span><span><strong>Provider-only feed.</strong> Refresh to retrieve NASDAQ coverage—no visitor API key or public posting is allowed.</span>';
+      }
+    }
+
+    function renderPulse(analysis) {
+      const circumference = 314.16;
+      if (!analysis) {
+        $('signalScore').textContent = '—'; $('signalLabel').textContent = 'Awaiting data'; $('signalHeadline').textContent = 'Refresh the provider feed to build the selected brief.';
+        $('signalNarrative').textContent = 'The pulse combines provider sentiment with local recency and relevance weighting. It does not predict price direction.';
+        $('gaugeValue').style.strokeDashoffset = circumference; ['coverageKpi','companiesKpi','riskKpi','confidenceKpi'].forEach(id => $(id).textContent = '—'); return;
+      }
+      const desc = signalDescriptor(analysis.pulse); const gaugePct = (analysis.pulse + 100) / 2;
+      $('signalScore').textContent = analysis.pulse > 0 ? `+${analysis.pulse}` : String(analysis.pulse); $('signalLabel').textContent = desc.label; $('signalHeadline').textContent = desc.headline;
+      $('signalNarrative').textContent = buildNarrative(analysis); $('gaugeValue').style.strokeDashoffset = circumference * (1 - gaugePct/100); $('gaugeValue').style.stroke = desc.color;
+      $('signalLabel').style.color = desc.color; $('coverageKpi').textContent = formatNumber(state.articles.length); $('companiesKpi').textContent = formatNumber(analysis.companies.length);
+      $('riskKpi').textContent = `${analysis.riskPressure}%`; $('confidenceKpi').textContent = `${analysis.confidence}%`;
+      $('coverageNote').textContent = `${analysis.uniqueSources} source${analysis.uniqueSources === 1 ? '' : 's'} in the selected window`;
+      $('companiesNote').textContent = `${state.settings.watchlist.length} tickers monitored`; $('riskNote').textContent = `${analysis.negativeCount} negative article${analysis.negativeCount === 1 ? '' : 's'}`;
+      $('confidenceNote').textContent = 'Coverage, diversity, and relevance';
+    }
+
+    function renderThemes(analysis) {
+      const rows = analysis ? Object.entries(analysis.themes).filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]).slice(0,6) : [];
+      $('themesMeta').textContent = `${state.articles.length} article${state.articles.length === 1 ? '' : 's'}`;
+      if (!rows.length) { $('themeList').innerHTML = '<div class="chart-empty"><div><strong>No themes yet</strong>Refresh the feed to reveal the day’s drivers.</div></div>'; return; }
+      const max = Math.max(...rows.map(([,v]) => v));
+      $('themeList').innerHTML = rows.map(([name,value]) => `<div class="bar-row"><span class="bar-label" title="${esc(name)}">${esc(name)}</span><div class="bar-track"><div class="bar-fill" style="width:${(value/max)*100}%"></div></div><span class="bar-value">${value}</span></div>`).join('');
+    }
+
+    function renderCompanies(analysis) {
+      const rows = analysis?.companies.slice(0,10) || [];
+      if (!rows.length) { $('companyList').innerHTML = '<div class="empty-state"><div class="empty-icon">◎</div><h3>No company signals yet</h3><p>Relevant tickers will appear after the provider feed is refreshed.</p></div>'; return; }
+      $('companyList').innerHTML = rows.map(c => {
+        const width = Math.min(50, Math.abs(c.score)/2); const left = c.score >= 0 ? 50 : 50 - width; const cls = c.score > 8 ? 'score-pos' : c.score < -8 ? 'score-neg' : '';
+        return `<div class="company-row"><span class="ticker">${esc(c.ticker)}</span><div class="impact-track" aria-label="${esc(c.ticker)} impact ${c.score}"><div class="impact-fill" style="left:${left}%;width:${width}%;background:${c.score < 0 ? 'var(--rose)' : 'var(--blue)'}"></div></div><span class="company-mentions">${c.mentions} mention${c.mentions === 1 ? '' : 's'}</span><span class="company-score ${cls}">${c.score > 0 ? '+' : ''}${c.score}</span></div>`;
+      }).join('');
+    }
+
+    function historySvg(rows) {
+      const width=760, height=230, pad={l:40,r:16,t:20,b:30}; const xw=width-pad.l-pad.r, yh=height-pad.t-pad.b;
+      const x=i => pad.l + (rows.length===1 ? xw/2 : i*xw/(rows.length-1)); const y=v => pad.t + (100-v)*yh/200;
+      const points=rows.map((r,i)=>[x(i),y(r.pulse)]); const path=points.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const area=`${path} L${points.at(-1)[0]},${y(-100)} L${points[0][0]},${y(-100)} Z`;
+      const grid=[100,50,0,-50,-100].map(v=>`<line class="axis-line" x1="${pad.l}" x2="${width-pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-label" x="${pad.l-8}" y="${y(v)+3}" text-anchor="end">${v>0?'+':''}${v}</text>`).join('');
+      const labels=rows.map((r,i)=> i===0 || i===rows.length-1 || (rows.length>6 && i%Math.ceil(rows.length/5)===0) ? `<text class="axis-label" x="${x(i)}" y="${height-8}" text-anchor="middle">${esc(formatDate(new Date(r.date)))}</text>`:'').join('');
+      const dots=points.map((p,i)=>`<circle class="history-dot" cx="${p[0]}" cy="${p[1]}" r="4"><title>${esc(formatDate(new Date(rows[i].date),{year:'numeric'}))}: ${rows[i].pulse>0?'+':''}${rows[i].pulse}</title></circle>`).join('');
+      return `<svg class="history-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily NASDAQ news pulse history">${grid}<path class="history-area" d="${area}"/><path class="history-path" d="${path}"/>${dots}${labels}</svg>`;
+    }
+
+    function dailySeriesFromArticles() {
+      const groups={};
+      state.articles.forEach(article => { const key=dateKey(new Date(article.publishedAt)); (groups[key] ||= []).push(article); });
+      return Object.entries(groups).sort(([a],[b])=>a.localeCompare(b)).map(([date,articles]) => {
+        const analysis=buildAnalysis(articles); return { date, pulse:analysis.pulse, risk:analysis.riskPressure, confidence:analysis.confidence, articles:articles.length, source:state.source };
+      });
+    }
+
+    function renderHistory() {
+      const historicalView=state.settings.rangeMode==='custom'||Number(state.settings.lookback)>48;
+      const articleSeries=dailySeriesFromArticles();
+      const rows=(historicalView?articleSeries:state.history).slice(-30);
+      $('historySubtitle').textContent=historicalView?'Weighted score, −100 bearish to +100 bullish · aggregated by article date':'Weighted score, −100 bearish to +100 bullish · saved daily snapshots';
+      $('historyMeta').textContent = `${rows.length} day${rows.length === 1 ? '' : 's'}`;
+      if (rows.length < 2) { $('historyChartWrap').className='chart-empty'; $('historyChartWrap').innerHTML=`<div><strong>Not enough daily points</strong>${historicalView?'Choose a wider range or increase the article limit.':'Refresh provider news on another day to reveal a trend.'}</div>`; return; }
+      $('historyChartWrap').className=''; $('historyChartWrap').innerHTML = historySvg(rows);
+    }
+
+    function renderInsightList(id, articles, empty) {
+      const target=$(id); if (!articles.length) { target.innerHTML=`<li class="insight-empty">${esc(empty)}</li>`; return; }
+      target.innerHTML=articles.slice(0,3).map((a,i)=>`<li class="insight-item"><span class="insight-rank">0${i+1}</span><div><strong>${esc(a.title)}</strong><small>${esc(a.source)} · ${a.score>0?'+':''}${Math.round(a.score*100)} sentiment</small></div></li>`).join('');
+    }
+
+    function buildWatchItems(analysis) {
+      if (!analysis) return [];
+      const items=[]; const topThemes=Object.entries(analysis.themes).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]);
+      if (topThemes[0]) items.push({ title:`Validate the ${topThemes[0][0]} signal`, detail:`It appears in ${topThemes[0][1]} relevant article${topThemes[0][1]===1?'':'s'}; check whether coverage reflects one event or several independent drivers.` });
+      if (analysis.companies[0]) items.push({ title:`Track ${analysis.companies[0].ticker} follow-through`, detail:`It leads attention with ${analysis.companies[0].mentions} mention${analysis.companies[0].mentions===1?'':'s'} and a ${analysis.companies[0].score>0?'+':''}${analysis.companies[0].score} news score.` });
+      if (analysis.uniqueSources < 4) items.push({ title:'Broaden source coverage', detail:`Only ${analysis.uniqueSources} source${analysis.uniqueSources===1?' is':'s are'} represented, so confidence may be vulnerable to source concentration.` });
+      else items.push({ title:'Compare the open with the news tone', detail:'Check whether index breadth and leading company moves confirm or reject this headline-derived signal.' });
+      return items.slice(0,3);
+    }
+
+    function renderBrief(analysis) {
+      renderInsightList('catalystList', analysis?.rankedPositive || [], 'No constructive catalysts identified.'); renderInsightList('riskList', analysis?.rankedNegative || [], 'No material risks identified.');
+      const watch=buildWatchItems(analysis); $('watchList').innerHTML=watch.length ? watch.map((w,i)=>`<li class="insight-item"><span class="insight-rank">0${i+1}</span><div><strong>${esc(w.title)}</strong><small>${esc(w.detail)}</small></div></li>`).join('') : '<li class="insight-empty">Refresh news to generate a watchlist.</li>';
+    }
+
+    function sentimentClass(score) { return score > .08 ? 'positive' : score < -.08 ? 'negative' : 'neutral'; }
+    function sentimentName(score) { return score > .35 ? 'Bullish' : score > .08 ? 'Positive' : score < -.35 ? 'Bearish' : score < -.08 ? 'Negative' : 'Neutral'; }
+    function newsImpact(article) {
+      const macro=macroImpact(article), magnitude=Math.abs(Number(article.score)||0);
+      const relevance=article.tickerSignals.length?Math.max(...article.tickerSignals.map(item=>Number(item.relevance)||0)):0;
+      if(macro==='high'||magnitude>=.35||relevance>=.9||article.tickerSignals.length>=3)return 'high';
+      if(macro==='medium'||magnitude>=.15||relevance>=.55||article.tickerSignals.length)return 'medium';
+      return 'low';
+    }
+    function renderArticles() {
+      const query=els.articleSearch.value.trim().toLowerCase(), sentiment=els.sentimentFilter.value, impactFilter=els.newsImpactFilter.value||state.newsImpact;
+      const priority={high:3,medium:2,low:1};
+      let rows=state.articles.map(article=>({article,impact:newsImpact(article)})).filter(({article,impact})=>{
+        const cls=sentimentClass(article.score), hay=`${article.title} ${article.summary} ${article.source} ${article.tickerSignals.map(t=>t.ticker).join(' ')}`.toLowerCase();
+        return (sentiment==='all'||sentiment===cls)&&(impactFilter==='all'||impactFilter===impact)&&(!query||hay.includes(query));
+      });
+      if(state.newsSort==='impact')rows.sort((a,b)=>priority[b.impact]-priority[a.impact]||new Date(b.article.publishedAt)-new Date(a.article.publishedAt));
+      else rows.sort((a,b)=>state.newsSort==='oldest'?new Date(a.article.publishedAt)-new Date(b.article.publishedAt):new Date(b.article.publishedAt)-new Date(a.article.publishedAt));
+      rows=rows.slice(0,state.settings.maxArticles);
+      $('newsRowsCount').textContent=formatNumber(rows.length);
+      $('newsHighCount').textContent=formatNumber(rows.filter(row=>row.impact==='high').length);
+      $('newsSourcesCount').textContent=formatNumber(new Set(rows.map(row=>row.article.source)).size);
+      if (!rows.length) { els.articleList.innerHTML='<div class="empty-state"><div class="empty-icon">▤</div><h3>No matching provider news</h3><p>Change the calendar filters or refresh a wider date range.</p></div>'; return; }
+      let lastDay='';
+      const body=rows.map(({article:a,impact})=>{
+        const date=new Date(a.publishedAt);
+        const dayKey=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+        const dayLabel=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',year:'numeric'}).format(date);
+        const timeText=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(date);
+        const divider=dayKey!==lastDay?`<div class="news-day">${esc(dayLabel)}</div>`:''; lastDay=dayKey;
+        const link=safeUrl(a.url), title=esc(a.title), titleEl=link==='#'?`<span>${title}</span>`:`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${title}</a>`;
+        const tickers=a.tickerSignals.slice(0,4).map(t=>`<span class="ticker-chip">${esc(t.ticker)}</span>`).join('') || '<span class="ticker-chip">NASDAQ</span>';
+        return `${divider}<div class="news-row"><span class="article-time">${esc(timeText)}</span><span><span class="currency-badge">USD</span></span><span><span class="impact-badge ${impact}"><span class="impact-dot"></span>${impact}</span></span><span class="article-tickers">${tickers}</span><span class="article-main">${titleEl}<p>${esc(a.summary || 'No provider summary supplied.')}</p></span><span class="sentiment-pill ${sentimentClass(a.score)}">${sentimentName(a.score)}</span><span class="news-source" title="${esc(a.source)}">${esc(a.source)}</span></div>`;
+      }).join('');
+      els.articleList.innerHTML=`<div class="news-table"><div class="news-row news-header"><span>Time ET</span><span>Market</span><span>Impact</span><span>Symbols</span><span>Event / headline</span><span>Tone</span><span>Source</span></div>${body}</div>`;
+    }
+
+    function macroImpact(article) {
+      const hay=` ${article.title} ${article.summary} ${article.topics.join(' ')} `.toLowerCase();
+      for(const impact of ['high','medium','low']) if(MACRO_RULES[impact].some(word=>hay.includes(word))) return impact;
+      return null;
+    }
+
+    function renderMacroCalendar() {
+      const events=state.articles.map(article=>({article,impact:macroImpact(article)})).filter(row=>row.impact).filter(row=>state.macroImpact==='all'||row.impact===state.macroImpact).sort((a,b)=>new Date(a.article.publishedAt)-new Date(b.article.publishedAt));
+      $('macroEventCount').textContent=`${events.length} event${events.length===1?'':'s'}`;
+      if(!events.length) { els.macroCalendarList.innerHTML='<div class="empty-state"><div class="empty-icon">◷</div><h3>No matching macro events</h3><p>Load a wider news period or change the impact filter.</p></div>'; return; }
+      els.macroCalendarList.innerHTML=events.map(({article,impact})=>{
+        const date=new Date(article.publishedAt);
+        const dateText=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}).format(date);
+        const timeText=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(date);
+        const url=safeUrl(article.url), title=esc(article.title), eventTitle=url==='#'?`<span>${title}</span>`:`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>`;
+        return `<div class="calendar-row"><span>${esc(dateText)}</span><span>${esc(timeText)}</span><span><span class="currency-badge">USD</span></span><span><span class="impact-badge ${impact}"><span class="impact-dot"></span>${impact}</span></span><span class="calendar-event">${eventTitle}<small>${esc(article.summary||'News-derived macro signal')}</small></span><span class="calendar-value">—</span><span class="calendar-value">—</span><span class="calendar-value">—</span><span>${esc(article.source)}</span></div>`;
+      }).join('');
+    }
+
+    function formatPrice(value) { return Number.isFinite(value)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(value):'—'; }
+
+    function marketPriceSvg(rows) {
+      const sampled=rows.filter((_,index)=>index%Math.max(1,Math.ceil(rows.length/360))===0 || index===rows.length-1);
+      const width=880,height=280,pad={l:56,r:18,t:18,b:34},xw=width-pad.l-pad.r,yh=height-pad.t-pad.b;
+      const low=Math.min(...sampled.map(row=>row.low)), high=Math.max(...sampled.map(row=>row.high)), spread=Math.max(.01,high-low), min=low-spread*.08,max=high+spread*.08;
+      const x=index=>pad.l+(sampled.length===1?xw/2:index*xw/(sampled.length-1)), y=value=>pad.t+(max-value)*yh/(max-min);
+      const points=sampled.map((row,index)=>[x(index),y(row.close)]), path=points.map((point,index)=>`${index?'L':'M'}${point[0].toFixed(1)},${point[1].toFixed(1)}`).join(' ');
+      const area=`${path} L${points.at(-1)[0]},${height-pad.b} L${points[0][0]},${height-pad.b} Z`;
+      const ticks=Array.from({length:5},(_,index)=>max-index*(max-min)/4);
+      const grid=ticks.map(value=>`<line class="axis-line" x1="${pad.l}" x2="${width-pad.r}" y1="${y(value)}" y2="${y(value)}"/><text class="axis-label" x="${pad.l-8}" y="${y(value)+3}" text-anchor="end">${value.toFixed(2)}</text>`).join('');
+      const labelIndexes=[0,Math.floor((sampled.length-1)/2),sampled.length-1];
+      const labels=labelIndexes.map(index=>`<text class="axis-label" x="${x(index)}" y="${height-9}" text-anchor="${index===0?'start':index===sampled.length-1?'end':'middle'}">${esc(formatDateTime(new Date(sampled[index].time)))}</text>`).join('');
+      return `<svg class="market-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Intraday closing price chart">${grid}<path class="price-area" d="${area}"/><path class="price-path" d="${path}"/>${labels}</svg>`;
+    }
+
+    function renderMarketData() {
+      const rows=state.marketData;
+      if(!rows.length) return;
+      const first=rows[0],last=rows.at(-1),high=Math.max(...rows.map(row=>row.high)),low=Math.min(...rows.map(row=>row.low)),volume=rows.reduce((sum,row)=>sum+row.volume,0);
+      $('marketBarsKpi').textContent=formatNumber(rows.length);$('marketOpenKpi').textContent=formatPrice(first.open);$('marketCloseKpi').textContent=formatPrice(last.close);
+      $('marketHighKpi').textContent=formatPrice(high);$('marketLowKpi').textContent=formatPrice(low);$('marketVolumeKpi').textContent=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(volume);
+      $('marketChartTitle').textContent=`${state.marketMeta.symbol} intraday close`;$('marketChartSubtitle').textContent=`${state.marketMeta.interval} bars · ${state.marketMeta.month} · focused price scale`;
+      $('marketChartMeta').textContent=`${formatPrice(first.open)} → ${formatPrice(last.close)}`;els.marketChartWrap.className='';els.marketChartWrap.innerHTML=marketPriceSvg(rows);
+      const latest=[...rows].slice(-12).reverse();
+      els.marketBarsTable.innerHTML='<div class="market-bar-row"><span>Time</span><span>Close</span><span>Volume</span></div>'+latest.map(row=>`<div class="market-bar-row"><span>${esc(formatDateTime(new Date(row.time)))}</span><span>${formatPrice(row.close)}</span><span>${formatNumber(row.volume)}</span></div>`).join('');
+    }
+
+    async function loadMarketData() {
+      if(state.marketLoading) return;
+      const symbol=els.marketSymbol.value.trim().toUpperCase(),interval=els.marketInterval.value,month=els.marketMonth.value;
+      if(!/^[A-Z][A-Z0-9.-]{0,9}$/.test(symbol)) { toast('Enter a valid market symbol.'); return; }
+      if(!/^\d{4}-\d{2}$/.test(month)) { toast('Choose a valid market-data month.'); return; }
+      state.marketLoading=true;els.loadMarketDataButton.disabled=true;els.loadMarketDataButton.textContent='Loading…';$('marketDataStatus').textContent='Loading Alpha Vantage…';
+      try {
+        const params=new URLSearchParams({symbol,interval,month});
+        const response=await fetch(`/api/market?${params.toString()}`,{credentials:'same-origin'});if(response.status===401){globalThis.location?.assign?.('/login');return;}
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||`HTTP ${response.status}`);
+        const rows=Array.isArray(data.rows)?data.rows.map(row=>({time:new Date(row.time).toISOString(),open:Number(row.open),high:Number(row.high),low:Number(row.low),close:Number(row.close),volume:Number(row.volume)})).filter(row=>[row.open,row.high,row.low,row.close,row.volume].every(Number.isFinite)).sort((a,b)=>new Date(a.time)-new Date(b.time)):[];
+        if(rows.length<2)throw new Error('The response did not contain enough valid bars to chart.');
+        state.marketData=rows;state.marketMeta={symbol,interval,month,source:data.provider||'Server-managed market feed'};renderMarketData();
+        $('marketDataStatus').textContent=`Loaded ${formatNumber(rows.length)} bars`;toast(`${formatNumber(rows.length)} ${symbol} intraday bars loaded.`);
+      } catch(error) { console.error(error);$('marketDataStatus').textContent='Market-data request failed';toast(error.message||'Could not load market data.'); }
+      finally { state.marketLoading=false;els.loadMarketDataButton.disabled=false;els.loadMarketDataButton.textContent='Load market data'; }
+    }
+
+    function formatVix(value) { return Number.isFinite(value)?value.toFixed(2):'—'; }
+
+    function renderVix() {
+      const rows=state.vixData;
+      if(!rows.length)return;
+      const last=rows.at(-1),previous=rows.at(-2),year=rows.slice(-52),change=previous?last.close-previous.close:0;
+      $('vixRowsKpi').textContent=formatNumber(rows.length);$('vixCloseKpi').textContent=formatVix(last.close);
+      $('vixChangeKpi').textContent=`${change>=0?'+':''}${formatVix(change)}`;
+      $('vixHighKpi').textContent=formatVix(Math.max(...year.map(row=>row.high)));$('vixLowKpi').textContent=formatVix(Math.min(...year.map(row=>row.low)));
+      const chartRows=rows.slice(-260);$('vixChartMeta').textContent=`${formatVix(chartRows[0].close)} → ${formatVix(last.close)}`;
+      els.vixChartWrap.className='';els.vixChartWrap.innerHTML=marketPriceSvg(chartRows);
+      els.vixBarsTable.innerHTML='<div class="market-bar-row"><span>Week</span><span>Close</span><span>Range</span></div>'+[...rows].slice(-12).reverse().map(row=>`<div class="market-bar-row"><span>${esc(formatDate(new Date(row.time),{year:'numeric'}))}</span><span>${formatVix(row.close)}</span><span>${formatVix(row.low)}–${formatVix(row.high)}</span></div>`).join('');
+    }
+
+    async function loadVix() {
+      if(state.vixLoading)return;
+      state.vixLoading=true;els.loadVixButton.disabled=true;els.loadVixButton.textContent='Loading…';$('vixStatus').textContent='Loading Alpha Vantage…';
+      try {
+        const response=await fetch('/api/vix',{credentials:'same-origin'});
+        if(response.status===401){globalThis.location?.assign?.('/login');return;}
+        const data=await response.json();if(!response.ok)throw new Error(data.error||`HTTP ${response.status}`);
+        const rows=Array.isArray(data.rows)?data.rows.map(row=>({time:new Date(row.time).toISOString(),open:Number(row.open),high:Number(row.high),low:Number(row.low),close:Number(row.close)})).filter(row=>[row.open,row.high,row.low,row.close].every(Number.isFinite)).sort((a,b)=>new Date(a.time)-new Date(b.time)):[];
+        if(rows.length<2)throw new Error('The server returned too few VIX observations to chart.');
+        state.vixData=rows;renderVix();$('vixStatus').textContent=`Loaded ${formatNumber(rows.length)} weeks${data.cached?' · cached':''}`;toast('VIX weekly history loaded.');
+      } catch(error) { console.error(error);$('vixStatus').textContent='VIX request failed';toast(error.message||'Could not load VIX data.'); }
+      finally { state.vixLoading=false;els.loadVixButton.disabled=false;els.loadVixButton.textContent='Load VIX'; }
+    }
+
+    async function loadSession() {
+      if(!/^https?:$/.test(globalThis.location?.protocol||''))return;
+      try {
+        const response=await fetch('/api/me',{credentials:'same-origin'});
+        if(response.status===401){globalThis.location.assign('/login');return;}
+        if(!response.ok)throw new Error(`HTTP ${response.status}`);
+        const account=await response.json();state.csrfToken=account.csrfToken||'';state.accountEmail=account.email||'';
+        $('accountLabel').textContent=state.accountEmail?`Log out ${state.accountEmail}`:'Log out';els.logoutButton.hidden=false;
+      } catch(error) { console.error('Session check failed',error); }
+    }
+
+    async function logout() {
+      els.logoutButton.disabled=true;
+      try { await fetch('/api/logout',{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':state.csrfToken}}); }
+      finally { globalThis.location?.assign?.('/login'); }
+    }
+
+    function setWorkspaceTab(tab) {
+      state.activeTab=tab;
+      ['news','calendar','market','vix'].forEach(name=>{
+        const button=$(`${name}TabButton`),panel=$(`${name}Tab`),active=name===tab;
+        button.classList.toggle('active',active);button.setAttribute?.('aria-selected',String(active));panel.hidden=!active;
+      });
+      $('newsRangePanel').hidden=tab==='market'||tab==='vix';
+      if(tab==='calendar')renderMacroCalendar();
+    }
+
+    function analyzeAndRender({ save = false } = {}) {
+      const { start, end }=getRangeBounds();
+      state.articles=state.articles.filter(a=>{const time=new Date(a.publishedAt).getTime();return time>=start.getTime()&&time<=end.getTime();}).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt)).slice(0,state.settings.maxArticles);
+      state.analysis=buildAnalysis(state.articles); if (save && state.analysis && state.settings.rangeMode==='rolling' && Number(state.settings.lookback)<=24) saveDailySnapshot();
+      setSourceUi(); renderPulse(state.analysis); renderThemes(state.analysis); renderCompanies(state.analysis); renderHistory(); renderBrief(state.analysis); renderArticles(); renderMacroCalendar();
+      $('freshness').textContent=state.lastUpdated ? `Updated ${formatDateTime(state.lastUpdated)}` : 'Waiting for news';
+      $('heroCopy').textContent=state.analysis ? signalDescriptor(state.analysis.pulse).headline + ' Explore the drivers below.' : 'Turn the latest NASDAQ-linked headlines into a clear pulse on sentiment, catalysts, risk, and company-level attention.';
+      syncRangeControls(); $('watchlistChip').textContent=`${state.settings.watchlist.length} companies watched`;
+    }
+
+    function persistArticles() { localStorage.setItem(STORAGE.articles, JSON.stringify(state.articles.slice(0,1000))); }
+    function saveDailySnapshot() {
+      const date=new Date().toISOString().slice(0,10); const row={ date, pulse:state.analysis.pulse, risk:state.analysis.riskPressure, confidence:state.analysis.confidence, articles:state.articles.length, source:state.source };
+      state.history=[...state.history.filter(x=>x.date!==date),row].sort((a,b)=>a.date.localeCompare(b.date)).slice(-45); localStorage.setItem(STORAGE.history,JSON.stringify(state.history));
+    }
+
+    function formatApiTime(date) {
+      const p=n=>String(n).padStart(2,'0'); return `${date.getUTCFullYear()}${p(date.getUTCMonth()+1)}${p(date.getUTCDate())}T${p(date.getUTCHours())}${p(date.getUTCMinutes())}`;
+    }
+
+    async function refreshNews() {
+      if (state.loading) return;
+      setLoading(true);
+      try {
+        const { start, end }=getRangeBounds();
+        const params=new URLSearchParams({time_from:formatApiTime(start),limit:String(Math.min(250,state.settings.maxArticles)),tickers:state.settings.watchlist.join(',')});
+        if(state.settings.rangeMode==='custom')params.set('time_to',formatApiTime(end));
+        const response=await fetch(`/api/news?${params.toString()}`,{credentials:'same-origin'});
+        if(response.status===401){globalThis.location?.assign?.('/login');return;}
+        const data=await response.json();if(!response.ok)throw new Error(data.error||`HTTP ${response.status}`);
+        if(!Array.isArray(data.feed))throw new Error('No article feed returned');
+        state.keySlot=data.provider||'server-managed';
+        const normalized=data.feed.map(item=>normalizeProviderArticle(item,'api')).filter(isNasdaqRelevant);
+        state.articles=[...new Map(normalized.map(a=>[a.id,a])).values()].slice(0,state.settings.maxArticles); state.source='api'; state.lastUpdated=new Date();
+        persistArticles(); localStorage.setItem(STORAGE.lastFetch,new Date().toISOString()); analyzeAndRender({save:true});
+        toast(`${state.articles.length} NASDAQ-relevant article${state.articles.length===1?'':'s'} analyzed for ${rangeLabel()}.`);
+      } catch (error) { console.error(error); toast(error.message || 'Could not refresh the feed.'); }
+      finally { setLoading(false); }
+    }
+
+    function setLoading(value) {
+      state.loading=value; els.refreshButton.disabled=value; els.refreshIcon.innerHTML=value?'<span class="spinner"></span>':'↻'; els.refreshLabel.textContent=value?'Analyzing…':'Refresh brief';
+    }
+
+    function loadDemo() {
+      const now=Date.now();
+      const demo=[
+        ['NVDA introduces a new enterprise AI accelerator platform','Product launches and data-center demand remain visible catalysts.','Sample wire',['NVDA'],.42],
+        ['Microsoft expands cloud AI availability for enterprise customers','Broader access supports cloud adoption, while spending efficiency remains in focus.','Sample wire',['MSFT'],.31],
+        ['Apple supplier commentary points to stable premium-device demand','Supply-chain signals are constructive but mixed across regions.','Sample research',['AAPL'],.14],
+        ['Regulators widen review of large technology platform practices','The review adds policy uncertainty for mega-cap technology companies.','Sample wire',['GOOGL','META'],-.38],
+        ['Semiconductor equipment outlook improves on advanced-node investment','Capital spending expectations support parts of the chip supply chain.','Sample research',['LRCX','AMD'],.35],
+        ['Tesla price reductions renew margin debate','Demand support is offset by concern about automotive gross margins.','Sample wire',['TSLA'],-.29],
+        ['Cybersecurity spending remains resilient in channel checks','Security budgets continue to outpace broader software growth.','Sample research',['PANW','CRWD'],.33],
+        ['Treasury yields rise as investors reassess the rate path','Higher discount rates create a valuation headwind for long-duration growth equities.','Sample macro',['MSFT','NVDA','AMZN'],-.32],
+        ['Amazon announces additional logistics automation investment','The program targets delivery efficiency and lower fulfillment costs.','Sample wire',['AMZN'],.24],
+        ['Streaming competition intensifies ahead of the fall content slate','Customer acquisition costs and churn remain key questions.','Sample research',['NFLX'],-.12],
+        ['Broadcom raises long-term AI networking expectations','Management highlights accelerating demand from hyperscale customers.','Sample wire',['AVGO'],.46],
+        ['Costco reports steady traffic but softer discretionary mix','Membership trends are firm while category mix limits upside.','Sample retail',['COST'],.06]
+      ];
+      state.settings.rangeMode='rolling'; state.settings.lookback=24; state.settings.dateFrom=''; state.settings.dateTo='';
+      state.articles=demo.map((d,i)=>({ id:`demo-${i}`,title:d[0],summary:d[1],source:d[2],url:'#',publishedAt:new Date(now-i*52*60e3).toISOString(),score:d[4],tickerSignals:d[3].map(ticker=>({ticker,relevance:.82,sentiment:d[4]})),topics:[],sourceType:'demo',loadedAt:new Date().toISOString(),isDemo:true }));
+      state.source='demo'; state.lastUpdated=new Date(); analyzeAndRender(); toast('Illustrative sample loaded. It is not current news.');
+    }
+
+    function buildMarkdown() {
+      if (!state.analysis) return '# NasdaqistanIntel\n\nNo news has been analyzed yet.\n';
+      const a=state.analysis, desc=signalDescriptor(a.pulse), themes=Object.entries(a.themes).filter(([,v])=>v).sort((x,y)=>y[1]-x[1]);
+      const lines=[`# NasdaqistanIntel — ${rangeLabel()}`,'',`**Source:** ${state.source==='demo'?'Illustrative sample — not current news':$('sourceName').textContent}`,`**Window:** ${rangeLabel()}`,`**News pulse:** ${a.pulse>0?'+':''}${a.pulse} (${desc.label})`,`**Coverage:** ${state.articles.length} articles from ${a.uniqueSources} sources`,`**Downside pressure:** ${a.riskPressure}%`,`**Signal confidence:** ${a.confidence}%`,'','## Readout','',buildNarrative(a),'','## Leading themes','',...themes.slice(0,5).map(([name,count])=>`- ${name}: ${count} article${count===1?'':'s'}`),'','## Companies in focus','',...a.companies.slice(0,8).map(c=>`- ${c.ticker}: ${c.score>0?'+':''}${c.score} news score across ${c.mentions} mention${c.mentions===1?'':'s'}`),'','## Constructive catalysts','',...a.rankedPositive.slice(0,3).map(x=>`- ${x.title} — ${x.source}`),'','## Risk radar','',...a.rankedNegative.slice(0,3).map(x=>`- ${x.title} — ${x.source}`),'','---','News-derived signal only. Not investment advice.'];
+      return lines.join('\n');
+    }
+
+    function download(name, content, type) { const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const link=document.createElement('a'); link.href=url; link.download=name; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+    function exportBrief() { download(`nasdaqistan-intel-${new Date().toISOString().slice(0,10)}.md`,buildMarkdown(),'text/markdown;charset=utf-8'); toast('Brief exported as Markdown.'); }
+    function exportData() { const payload={ exportedAt:new Date().toISOString(), source:state.source, settings:state.settings, analysis:state.analysis, articles:state.articles, history:state.history }; download(`nasdaqistan-intel-data-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(payload,null,2),'application/json;charset=utf-8'); toast('Analysis data exported.'); }
+
+    function clearLocalData() {
+      if (!confirm('Clear saved provider articles, history, and settings from this browser?')) return;
+      Object.values(STORAGE).forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});localStorage.removeItem(LEGACY_API_KEY_STORAGE);sessionStorage.removeItem(LEGACY_API_KEY_STORAGE);state.articles=[];state.history=[];state.source='none';state.lastUpdated=null;state.analysis=null;state.keySlot=null;state.marketData=[];state.marketMeta=null;state.settings={lookback:24,rangeMode:'rolling',dateFrom:'',dateTo:'',maxArticles:100,watchlist:DEFAULT_WATCHLIST,autoRefresh:false};syncSettingsForm();analyzeAndRender();toast('Local data cleared.');
+    }
+
+    function toast(message) { els.toast.textContent=message; els.toast.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>els.toast.classList.remove('show'),3600); }
+    function toggleTheme() { const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem(STORAGE.theme,next); }
+
+    function updateClock() {
+      const now=new Date(); $('todayDate').textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'}).format(now);
+      $('marketClock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
+      const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(now).map(p=>[p.type,p.value]));
+      const weekday=!['Sat','Sun'].includes(parts.weekday), minutes=Number(parts.hour)*60+Number(parts.minute), open=weekday&&minutes>=570&&minutes<960;
+      $('marketStatus').textContent=open?'Regular session scheduled':'Market currently outside regular session'; $('marketStatusNote').textContent=open?'9:30 AM–4:00 PM ET schedule window.':'Schedule indicator only; holidays are not checked.';
+    }
+
+    async function selectRollingRange(hours) {
+      state.settings.rangeMode='rolling'; state.settings.lookback=Number(hours); state.settings.dateFrom=''; state.settings.dateTo='';
+      localStorage.setItem(STORAGE.settings,JSON.stringify(state.settings)); syncRangeControls(); analyzeAndRender();
+      await refreshNews();
+    }
+
+    async function loadCustomRange() {
+      const from=els.dateFrom.value, to=els.dateTo.value, today=dateKey(new Date());
+      if(!from||!to) { toast('Choose both a start date and an end date.'); return; }
+      if(from>to) { toast('The start date must be on or before the end date.'); return; }
+      if(to>today) { toast('The end date cannot be in the future.'); return; }
+      state.settings.rangeMode='custom'; state.settings.dateFrom=from; state.settings.dateTo=to;
+      localStorage.setItem(STORAGE.settings,JSON.stringify(state.settings)); syncRangeControls(); analyzeAndRender();
+      await refreshNews();
+    }
+
+    function bindEvents() {
+      $('settingsButton').onclick=$('connectButton').onclick=$('emptyConnectButton').onclick=()=>{syncSettingsForm();els.settingsDialog.showModal();};
+      $('demoButton').onclick=$('emptyDemoButton').onclick=loadDemo; $('themeButton').onclick=toggleTheme; els.refreshButton.onclick=refreshNews;
+      $('saveSettingsButton').onclick=e=>{e.preventDefault();saveSettings();els.settingsDialog.close();};
+      document.querySelectorAll('.range-preset').forEach(button=>button.onclick=()=>selectRollingRange(Number(button.dataset.hours)));
+      els.loadDatesButton.onclick=loadCustomRange;
+      $('newsTabButton').onclick=()=>setWorkspaceTab('news');$('calendarTabButton').onclick=()=>setWorkspaceTab('calendar');$('marketTabButton').onclick=()=>setWorkspaceTab('market');$('vixTabButton').onclick=()=>setWorkspaceTab('vix');
+      els.macroImpactFilter.onchange=()=>{state.macroImpact=els.macroImpactFilter.value;renderMacroCalendar();};els.loadMarketDataButton.onclick=loadMarketData;els.loadVixButton.onclick=loadVix;els.logoutButton.onclick=logout;
+      els.articleSearch.oninput=renderArticles;els.sentimentFilter.onchange=renderArticles;
+      els.newsImpactFilter.onchange=()=>{state.newsImpact=els.newsImpactFilter.value;renderArticles();};els.newsSort.onchange=()=>{state.newsSort=els.newsSort.value;renderArticles();};
+      $('exportButton').onclick=exportBrief;$('exportDataButton').onclick=exportData;$('clearButton').onclick=clearLocalData;
+    }
+
+    function maybeAutoRefresh() {
+      const last=localStorage.getItem(STORAGE.lastFetch), today=new Date().toISOString().slice(0,10);
+      if(!/^https?:$/.test(globalThis.location?.protocol||''))return;
+      if((!state.articles.length||state.settings.autoRefresh)&&state.settings.rangeMode==='rolling'&&Number(state.settings.lookback)<=24&&(!last||last.slice(0,10)!==today))refreshNews();
+    }
+
+    loadState(); bindEvents(); updateClock(); setInterval(updateClock,30000); analyzeAndRender(); loadSession(); maybeAutoRefresh();
+  })();
+  </script>
+</body>
+</html>
